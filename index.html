@@ -1853,6 +1853,8 @@
     <div class="detail-combos"></div>
   </dialog>
 
+  <script src="i18n-prose.js?v=1"></script>
+  <script src="i18n.js?v=1"></script>
   <script type="module">
     const views = { // (the header's script, showHeader, knows the same names)
       colors: document.getElementById("colors-view"),
@@ -3521,7 +3523,7 @@
     function focusIn(box) {
       const was = box?.contains(document.activeElement) ? document.activeElement : null;
       if (!was) return () => {};
-      const kind = (el) => [el.tagName, el.className, el.dataset.slot ?? (el.className ? "" : el.textContent)].join(" ");
+      const kind = (el) => [el.tagName, el.className, el.dataset.slot ?? (el.className ? "" : window.T?.(el.textContent) ?? el.textContent)].join(" ");
       const alike = () => [...box.querySelectorAll("a[href], button, [tabindex]")].filter((el) => kind(el) === kind(was));
       const at = alike().indexOf(was);
       return () => {
@@ -3560,7 +3562,7 @@
         undo.addEventListener("click", () => {
           saveYours(yoursOf(yours.list.toSpliced(at, 0, code))); // (its colours renamed since, as the others)
           // On it again, as before it was removed (its ×), if it's shown; else on the first one shown.
-          const item = yours.section.querySelector(`li[aria-label="Your combination ${at + 1}"] .remove`);
+          const item = yours.section.querySelector(`li[aria-label="${window.T?.(`Your combination ${at + 1}`) ?? `Your combination ${at + 1}`}"] .remove`);
           (item?.getClientRects().length ? item : [...yours.section.querySelectorAll("a.combo-number")].find((a) => a.getClientRects().length))?.focus();
         });
         about.append(" · ", undo);

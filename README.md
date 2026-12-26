@@ -48,3 +48,7 @@ OKLCH is computed from CMYK through the Japan Color 2011 Coated profile (`script
 - Wada's *Self-Portrait* (1904), The University Art Museum, Tokyo University of the Arts, from its image on Google Arts & Culture (`images/`). A faithful photograph of a painting in the public domain: Wada died in 1967.
 - The DM Mono font, under the SIL Open Font License (`fonts/OFL.txt`).
 - The Source Serif 4 and Noto Serif JP fonts, under the SIL Open Font License (`fonts/OFL-SourceSerif4.txt`, `fonts/OFL-NotoSerifJP.txt`).
+
+## Languages
+
+The site is in English and Brazilian Portuguese (`i18n.js`, `i18n-prose.js`). It follows the browser's language, and the PT/EN button in the header remembers your choice. When the English text changes, update the Portuguese too.
